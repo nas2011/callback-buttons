@@ -11,8 +11,14 @@ class CallbackButton:
     this.pin = gpio.Pin pinNum  --input=input --pull-up=pull-up --pull-down=pull-down
     this.wait-for-val = pull-up ? 0 : 1
   
-  constructor.from-pin pin/gpio.Pin:
+  /**
+  Uses an existing $pin.
+  If $active-low is true, then the button connects the pin to ground when it
+    is pressed (as with a pull-up resistor).
+  */
+  constructor.from-pin pin/gpio.Pin --active-low/bool=false:
     this.pin = pin
+    this.wait-for-val = active-low ? 0 : 1
   
   add-callback --clicks/int --callback/Lambda:
     err := catch: cb-list := this.callbacks[clicks]

@@ -48,8 +48,9 @@ main:
 ##### `constructor pinNum/int --pull-up/bool=false --pull-down/bool=false --input/bool=false`
 Creates a new `CallbackButton` on the specified GPIO pin number.
 
-##### `constructor.from-pin pin/gpio.Pin`
+##### `constructor.from-pin pin/gpio.Pin --active-low/bool=false`
 Creates a new `CallbackButton` from an existing `gpio.Pin` object.
+- `active-low`: Whether the pin is low when the button is pressed, as with a pull-up resistor.
 
 ##### `add-callback --clicks/int --callback/Lambda`
 Registers a callback function for a specific number of clicks.
